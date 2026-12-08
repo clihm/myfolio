@@ -1,57 +1,92 @@
 "use strict";
-import skillbar from "./skillbar.js";
-
 document.addEventListener("DOMContentLoaded", () => {
-  AOS.init({
-    once: true,
-  });
-  skillbar();
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  const nav = document.querySelector("#nav");
-  const navBtn = document.querySelector("#nav-btn");
-  const navBtnImg = document.querySelector("#nav-btn-img");
-
-  //Hamburger menu
-  navBtn.onclick = () => {
-    if (nav.classList.toggle("open")) {
-      navBtnImg.src = "img/icons/close.svg";
-    } else {
-      navBtnImg.src = "img/icons/open.svg";
-    }
+  /* Mobile menu */
+  const nav = $("#nav"), btn = $("#nav-btn"), btnImg = $("#nav-btn-img");
+  const setMenu = (open) => {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    btnImg.src = open ? "img/icons/close.svg" : "img/icons/open.svg";
+    document.body.classList.toggle("lock", open);
   };
+  btn.onclick = () => setMenu(!nav.classList.contains("open"));
+  $$(".nav-list a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 
-  window.addEventListener("scroll", function () {
-    const header = document.querySelector("#header");
-    const hero = document.querySelector("#home");
-    let triggerHeight = hero.offsetHeight - 170;
+  /* Header shadow */
+  const header = $("#header");
+  const onScroll = () => header.classList.toggle("stuck", scrollY > 20);
+  onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
 
-    if (window.scrollY > triggerHeight) {
-      header.classList.add("header-sticky");
-      goToTop.classList.add("reveal");
-    } else {
-      header.classList.remove("header-sticky");
-      goToTop.classList.remove("reveal");
-    }
-  });
+  /* Active nav link */
+  const links = $$(".nav-link");
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section[id]").forEach((s) => spy.observe(s));
 
-  let sections = document.querySelectorAll("section");
-  let navLinks = document.querySelectorAll("header nav a");
+  /* Scroll reveal */
+  const rv = $$(".rv");
+  if (reduce) rv.forEach((el) => el.classList.add("in"));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    rv.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 100 + "ms"; io.observe(el); });
+  }
 
-  window.onscroll = () => {
-    sections.forEach((sec) => {
-      let top = window.scrollY;
-      let offset = sec.offsetTop - 170;
-      let height = sec.offsetHeight;
-      let id = sec.getAttribute("id");
-
-      if (top >= offset && top < offset + height) {
-        navLinks.forEach((links) => {
-          links.classList.remove("active");
-          document
-            .querySelector("header nav a[href*=" + id + "]")
-            .classList.add("active");
-        });
-      }
+  /* Work filter with fade */
+  const cards = $$("#grid > [data-k]");
+  $$(".f").forEach((b) => b.addEventListener("click", () => {
+    $$(".f").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    cards.forEach((c) => {
+      const show = b.dataset.k === "all" || c.dataset.k === b.dataset.k;
+      c.style.transitionDelay = "0ms";
+      c.classList.add("in", "fade");
+      setTimeout(() => {
+        c.hidden = !show;
+        if (show) requestAnimationFrame(() => c.classList.remove("fade"));
+      }, reduce ? 0 : 220);
     });
-  };
+  }));
+
+  if (reduce) return;
+
+  /* Card tilt (mouse only) */
+  if (finePointer) {
+    $$(".tilt").forEach((c) => {
+      c.addEventListener("pointermove", (e) => {
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = `perspective(800px) rotateX(${-y * 10}deg) rotateY(${x * 12}deg) translateZ(8px)`;
+      });
+      c.addEventListener("pointerleave", () => (c.style.transform = ""));
+    });
+  }
+
+  /* Hero 3D parallax: mouse or touch drag, gentle idle sway, tilts back on scroll */
+  const scene = $("#scene"), stage = $("#stage");
+  let tx = 0, ty = 0, cx = 0, cy = 0, last = -9999, visible = true;
+  new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(stage);
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    ty = ((e.clientX - r.left) / r.width - 0.5) * 30;
+    tx = -((e.clientY - r.top) / r.height - 0.5) * 20;
+    last = performance.now();
+  });
+  stage.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
+  (function loop(t) {
+    if (visible) {
+      const sp = Math.min(scrollY / innerHeight, 1);
+      if (t - last > 2500) { ty = Math.sin(t / 1400) * 9; tx = Math.cos(t / 1900) * 4; }
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      scene.style.transform = `translateY(${-sp * 50}px) rotateX(${cx + sp * 16}deg) rotateY(${cy}deg)`;
+    }
+    requestAnimationFrame(loop);
+  })(0);
 });

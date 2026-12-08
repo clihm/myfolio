@@ -1,477 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Folio</title>
-    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon" />
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/media.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
-      integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-  </head>
-  <html>
-  <body>
-    <header id="header" class="header">
-      <div class="container container-lg">
-        <div class="header-nav">
-          <a
-            href="#home"
-            class="logo"
-            data-aos="fade-down"
-            data-aos-duration="1000"
-            >Ifeoluwa Adeyemo</a
-          >
-          <nav id="nav" class="nav">
-            <ul class="nav-list" data-aos="fade-down" data-aos-duration="1000">
-              <li class="nav-item">
-                <a href="#home" class="nav-link active">Home</a>
-              </li>
-              <li class="nav-item">
-                <a href="#about" class="nav-link">About</a>
-            </li>
-              <li class="nav-item">
-                <a href="#projects" class="nav-link">Works</a>
-              </li>
-              <li class="nav-item">
-                <a href="#contact" class="nav-link">Contact</a>
-              </li>
-            </ul>
-            <button id="nav-btn" class="nav-btn">
-              <img
-                id="nav-btn-img"
-                src="img/icons/open.svg"
-                alt="Navigation button"
-              />
-            </button>
-          </nav>
-        </div>
-      </div>
-    </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ifeoluwa Adeyemo | Social Media Manager, Community Manager and Frontend Developer</title>
+<meta name="description" content="Ifeoluwa Adeyemo is a social media manager, community manager and frontend web developer. See selected work and get in touch.">
+<meta name="theme-color" content="#023E8A">
+<link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/media.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="i-social" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-community" viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM21 19v-1a3 3 0 0 0-2.5-3M16 5.2a3 3 0 0 1 0 5.6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></symbol>
+  <symbol id="i-design" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
 
-    <section id="home" class="hero">
-      <div class="container container-lg">
-        <div
-          class="hero-row"
-          data-aos="fade-zoom-in"
-          data-aos-easing="ease-in-out"
-          data-aos-delay="500"
-          data-aos-duration="1000"
-        >
-          <div class="hero-content">
-            <span class="hero-greeting"> Hello, I am</span>
-            <h1 class="hero-heading">Ifeoluwa Adeyemo</h1>
-            <span class="hero-heading-subtitle"
-              >Social Media Manager | Frontend Web developer</span
-            >
-            <div class="about-social-list">
-              <div class="social-links-row">
-                <a href="#!">
-                  <img
-                    src="img/social_icons/github.svg"
-                    alt="Link to GitHub account"
-                  />
-                </a>
-
-                <a href="#!">
-                  <img
-                    src="img/social_icons/linkedin.svg"
-                    alt="Link to linkedin profile"
-                  />
-                </a>
-
-                <a href="#!">
-                  <img
-                    src="img/social_icons/xing.svg"
-                    alt="Link to Xing profile"
-                  />
-                </a>
-
-                <a href="#!">
-                  <img
-                    src="img/social_icons/facebook.svg"
-                    alt="Link to facebook profile"
-                /></a>
-                <a href="#!">
-                  <img
-                    src="img/social_icons/instagram.svg"
-                    alt="Link to instagram profile"
-                /></a>
-              </div>
-            </div>
-
-            <div>
-              <a href="#projects" class="btn">My Portfolio</a>
-              <a href="#contact" class="btn btn-white">Contact Me</a>
-            </div>
-          </div>
-          <div class="hero-img">
-            <img
-              src="img/personalimage.jpg.jpeg"
-              alt="Picture of Ifeoluwa Adeyemo">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="about">
-      <div class="container">
-        <div class="about-title">
-          <h2 class="title">About Me</h2>
-        </div>
-        <div class="about-row">
-          <div
-            class="about-content"
-            data-aos="fade-up"
-            data-aos-duration="1000"
-          >
-            <p class="about-descr">
-              Hi, I'm Ifeoluwa Adeyemo, a Social media manager and Frontend web developer, I am aggressively passionate about growth, my mission is to make e-commerce business seen and increase sale through social media by having a strong digital presence and a functional website.<br /><br />From Scroll To Sale.
-            </p>
-            <div class="about-download-btn">
-              <a href="files/Ifeoluwa Adeyemo CV.docx"
-              download="Ifeoluwa Adeyemo CV.docx" class="btn btn-white">Download CV</a>
-            </div>
-          </div>
-          <div
-            class="about-skills"
-            data-aos="fade-up"
-            data-aos-duration="1000"
-            data-aos-delay="100"
-          >
-            <div class="skill">
-              <div class="skill-title">Social Media Management</div>
-              <div class="skill-percent">95%</div>
-              <div class="skill-bar__progress">
-                <div class="skill-bar__fill" data-progress="95"></div>
-              </div>
-            </div>
-            <div class="skill">
-              <div class="skill-title">HTML/CSS</div>
-              <div class="skill-percent">95%</div>
-              <div class="skill-bar__progress">
-                <div class="skill-bar__fill" data-progress="90"></div>
-              </div>
-            </div>
-            <div class="skill">
-              <div class="skill-title">JavaScript</div>
-              <div class="skill-percent">40%</div>
-              <div class="skill-bar__progress">
-                <div class="skill-bar__fill" data-progress="65"></div>
-              </div>
-            </div>
-            <div class="skill">
-              <div class="skill-title">Tailwind CSS</div>
-              <div class="skill-percent">80%</div>
-              <div class="skill-bar__progress">
-                <div class="skill-bar__fill" data-progress="80"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="services-row">
-          <div
-            class="service-card"
-            data-aos="fade-up"
-            data-aos-duration="1000"
-            data-aos-delay="50"
-          >
-            <img class="service-card-img" src="img/services/01.svg" alt="" />
-            <h3 class="service-card-title">Social Media Managing</h3>
-            <p>
-              Creating a social media strategy that will make your business seen, drive leads to your website achieve your business goals.
-            </p>
-          </div>
-
-          <div
-            class="service-card"
-            data-aos="fade-up"
-            data-aos-duration="1000"
-            data-aos-delay="200"
-          >
-            <img class="service-card-img" src="img/services/02.svg" alt="" />
-            <h3 class="service-card-title">Frontend Development</h3>
-            <p>
-              Developing responsive, accessible, and dynamic websites using
-              modern tools to create seamless, engaging experiences.
-            </p>
-          </div>
-
-          <div
-            class="service-card"
-            data-aos="fade-up"
-            data-aos-duration="1000"
-            data-aos-delay="500"
-          >
-            <img class="service-card-img" src="img/services/03.svg" alt="" />
-            <h3 class="service-card-title">Content strategy</h3>
-            <p>
-              Creating a strategy including compelling and audience-focused content that stops scrolling and drive sales.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="projects">
-      <div class="container container-lg">
-        <div class="projects-title">
-          <h2 class="title">Works</h2>
-        </div>
-
-        <div class="projects-row">
-          <div
-            class="project-box"
-            data-aos="fade-zoom-in"
-            data-aos-easing="ease-in-out"
-            data-aos-duration="1000"
-          >
-            <a href="#!">
-              <img class="project-img" src="img/works/01.jpg.jpeg" alt="Analytics" />
-              <div class="project-mask">
-                <div class="project-caption">
-                  <h5 class="white" style="cursor: pointer;" >Analytics</h5>
-                  <p class="white">Social Media Management</p>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div
-            class="project-box"
-            data-aos="fade-zoom-in"
-            data-aos-easing="ease-in-out"
-            data-aos-delay="300"
-            data-aos-duration="1000"
-          >
-            <a href="#!">
-              <img class="project-img" src="img/works/02.jpg.jpeg" alt="Content Creation" />
-              <div class="project-mask">
-                <div class="project-caption">
-                  <h5 class="white" style="cursor: pointer;" >Content Creation</h5>
-                  <p class="white">Social Media Management</p>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div
-            class="project-box"
-            data-aos="fade-zoom-in"
-            data-aos-easing="ease-in-out"
-            data-aos-delay="600"
-            data-aos-duration="1000"
-          >
-            <a href="#!">
-              <img class="project-img" src="img/works/03.jpg.jpeg" alt="Landing Page" />
-              <div class="project-mask">
-                <div class="project-caption">
-                  <h5 class="white">
-                    <a href="https://clihm.github.io/pulse/" class="project-link" target="_blank" rel="noopener">
-                      Landing page <span aria-hidden="true">↗</span>
-                    </a>
-                  </h5>
-                  <p class="white">Frontend Web Development</p>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div
-            class="project-box"
-            data-aos="fade-zoom-in"
-            data-aos-easing="ease-in-out"
-            data-aos-delay="900"
-            data-aos-duration="1000"
-          >
-            <a href="#!">
-              <img class="project-img" src="img/works/04.jpg.jpeg" alt="Portfolio" />
-              <div class="project-mask">
-                <div class="project-caption">
-                  <h5 class="white">
-                    <a href="https://clihm.github.io/myfolio/" class="project-link" target="_blank" rel="noopener">
-                      Portfolio <span aria-hidden="true">↗</span>
-                    </a>
-                  </h5>
-                  <p class="white">Frontend Web Development</p>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div
-            class="project-box"
-            data-aos="fade-zoom-in"
-            data-aos-easing="ease-in-out"
-            data-aos-delay="1200"
-            data-aos-duration="1000"
-          >
-            <a href="#!">
-              <img class="project-img" src="img/works/05.jpg.jpeg" alt="Wallpaper" />
-              <div class="project-mask">
-                <div class="project-caption">
-                  <h5 class="white">
-                    <a href="https://clihm.github.io/motif/" class="project-link" target="_blank" rel="noopener">
-                      Wallpaper website <span aria-hidden="true">↗</span>
-                    </a>
-                  </h5>
-                  <p class="white">Frontend Web development</p>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div
-            class="project-box"
-            data-aos="fade-zoom-in"
-            data-aos-easing="ease-in-out"
-            data-aos-delay="1500"
-            data-aos-duration="1000"
-          >
-            <a href="#!">
-              <img class="project-img" src="img/works/06.jpg" alt="E-commerce" />
-              <div class="project-mask">
-                <div class="project-caption">
-                  <h5 class="white">
-                    <a href="https://clihm.github.io/kicks/" class="project-link" target="_blank" rel="noopener">
-                      E-commerce <span aria-hidden="true">↗</span>
-                    </a>
-                  </h5>
-                  <p class="white">Frontend Web Development</p>
-                </div>
-              </div>
-            </a>
-          </div>
-          <div
-            class="project-box"
-            data-aos="fade-zoom-in"
-            data-aos-easing="ease-in-out"
-            data-aos-delay="1200"
-            data-aos-duration="1000"
-          >
-            <a href="#!">
-              <img class="project-img" src="img/works/08.jpg" alt="School" />
-              <div class="project-mask">
-                <div class="project-caption">
-                  <h5 class="white">
-                    <a href="https://praiselandmodelschool.crownslove16.workers.dev" class="project-link" target="_blank" rel="noopener">
-                      School website <span aria-hidden="true">↗</span>
-                    </a>
-                  </h5>
-                  <p class="white">Frontend Web development</p>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="contact-title">
-          <h2 class="title">Contact</h2>
-        </div>
-        <div class="contact-content">
-          <p>
-            Tell me about your project.
-            <br />
-            Let's talk and work together!
-          </p>
-        </div>
-
-        <form
-  id="contactForm"
-  class="contactForm"
-  action="https://formspree.io/f/mppajgqe"
-  method="POST"
-  data-aos="zoom-in"
-  data-aos-duration="1000"
->
-  <div class="input-box">
-    <input type="text" name="name" placeholder="Name" required />
-    <input type="email" name="email" placeholder="Email Address" required />
+<header id="header" class="header">
+  <div class="wrap nav-row">
+    <a href="#home" class="logo">Ifeoluwa Adeyemo</a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#contact" class="btn btn-sm">Hire me</a></li>
+      </ul>
+      <button id="nav-btn" class="nav-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+        <img id="nav-btn-img" src="img/icons/open.svg" alt="">
+      </button>
+    </nav>
   </div>
+</header>
 
-  <textarea
-    name="message"
-    cols="30"
-    rows="10"
-    placeholder="Your Message"
-    required
-  ></textarea>
-
-  <div
-    class="contact-button"
-    data-aos="fade-zoom-in"
-    data-aos-easing="ease-in-out"
-    data-aos-delay="500"
-    data-aos-duration="1000"
-  >
-    <button class="btn btn-red" name="submit" type="submit">
-      Send Message
-    </button>
-  </div>
-</form>
-
-<div id="formResponse" class="response" aria-live="polite"></div>
-    </section>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-row">
-          <div class="social-links-row footer-social">
-            <a href="#!">
-              <img
-                src="img/social_icons/github.svg"
-                alt="Link to GitHub account"
-              />
-            </a>
-
-            <a href="#!">
-              <img
-                src="img/social_icons/linkedin.svg"
-                alt="Link to linkedin profile"
-              />
-            </a>
-
-            <a href="#!">
-              <img src="img/social_icons/xing.svg" alt="Link to Xing profile" />
-            </a>
-
-            <a href="#!">
-              <img
-                src="img/social_icons/facebook.svg"
-                alt="Link to facebook profile"
-            /></a>
-
-            <a href="#!">
-              <img
-                src="img/social_icons/instagram.svg"
-                alt="Link to instagram profile"
-            /></a>
-          </div>
-
-          <div class="footer-copyright">
-            <p>&copy; Copyright Ifeoluwa Adeyemo 2026</p>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <div id="goToTop" class="goToTop">
-      <a href="#home">
-        <img src="img/icons/arrow_up.svg" alt="Back to top"
-      /></a>
+<main>
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>I build websites, <em>grow communities</em>, and help brands get noticed.</h1>
+      <p class="role">Social media manager, community manager and frontend web developer</p>
+      <p class="lead">I plan content that stops the scroll, build the communities that keep people talking, and develop the responsive websites it all leads to. From scroll to sale.</p>
+      <div class="cta"><a href="#work" class="btn">View my work</a><a href="#contact" class="btn ghost">Let’s work together</a></div>
+      <p class="avail">Open to remote roles, freelance projects and collaborations.</p>
     </div>
+    <div class="stage" id="stage">
+      <div class="scene" id="scene">
+        <div class="edge" aria-hidden="true">From scroll to sale.</div>
+        <div class="portrait">
+          <div class="ph" id="ph" aria-hidden="true">IA</div>
+          <img src="img/personalimage.jpg.jpeg" alt="Portrait of Ifeoluwa Adeyemo" onload="document.getElementById('ph').hidden=true" onerror="this.hidden=true">
+        </div>
+        <div class="chip c1">Social Media Manager</div>
+        <div class="chip c2">Community Manager</div>
+        <div class="chip c3">Frontend Developer</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
-      integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <script type="module" src="js/main.js"></script>
-    <script src="./js/form.js" defer></script>
-  </body>
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="sub">Websites I built and social media work I have managed.</p>
+    <div class="filters" role="group" aria-label="Filter work">
+      <button class="f on" data-k="all" aria-pressed="true">All</button>
+      <button class="f" data-k="web" aria-pressed="false">Web development</button>
+      <button class="f" data-k="social" aria-pressed="false">Social media management</button>
+      <!-- Add a "Community management" button (data-k="community") once you have real examples to show -->
+    </div>
+    <div class="grid" id="grid">
+      <article class="rv" data-k="web"><a class="card tilt" href="https://clihm.github.io/kicks/" target="_blank" rel="noopener"><img src="img/works/06.jpg" alt="Kicks sneaker store website" loading="lazy" onerror="this.remove()"><div class="cap"><span class="tag">Web development</span><h3>Kicks</h3><p>Sneaker e-commerce website.</p><span class="go">View live site ↗</span></div></a></article>
+      <article class="rv" data-k="web"><a class="card tilt" href="https://praiselandmodelschool.crownslove16.workers.dev" target="_blank" rel="noopener"><img src="img/works/08.jpg" alt="PraiseLand Model School website" loading="lazy" onerror="this.remove()"><div class="cap"><span class="tag">Web development</span><h3>PraiseLand Model School</h3><p>School website.</p><span class="go">View live site ↗</span></div></a></article>
+      <article class="rv" data-k="web"><a class="card tilt" href="https://clihm.github.io/pulse/" target="_blank" rel="noopener"><img src="img/works/03.jpg.jpeg" alt="Pulse landing page" loading="lazy" onerror="this.remove()"><div class="cap"><span class="tag">Web development</span><h3>Pulse</h3><p>Landing page for a digital marketing agency.</p><span class="go">View live site ↗</span></div></a></article>
+      <article class="rv" data-k="web"><a class="card tilt" href="https://clihm.github.io/motif/" target="_blank" rel="noopener"><img src="img/works/05.jpg.jpeg" alt="Motif wallpaper website" loading="lazy" onerror="this.remove()"><div class="cap"><span class="tag">Web development</span><h3>Motif</h3><p>Wallpaper gallery website.</p><span class="go">View live site ↗</span></div></a></article>
+      <article class="rv" data-k="web"><a class="card tilt" href="https://clihm.github.io/myfolio/" target="_blank" rel="noopener"><img src="img/works/04.jpg.jpeg" alt="Portfolio website" loading="lazy" onerror="this.remove()"><div class="cap"><span class="tag">Web development</span><h3>Portfolio</h3><p>My earlier portfolio build.</p><span class="go">View live site ↗</span></div></a></article>
+      <article class="rv" data-k="social"><div class="card tilt"><img src="img/works/01.jpg.jpeg" alt="Social media analytics" loading="lazy" onerror="this.remove()"><div class="cap"><span class="tag">Social media management</span><h3>Analytics</h3><p>Tracking and reporting on content performance.</p></div></div></article>
+      <article class="rv" data-k="social"><div class="card tilt"><img src="img/works/02.jpg.jpeg" alt="Social media content" loading="lazy" onerror="this.remove()"><div class="cap"><span class="tag">Social media management</span><h3>Content creation</h3><p>Posts planned and designed for a brand’s audience.</p></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <h2>About me</h2>
+      <p class="big">I’m aggressively passionate about growth.</p>
+      <p>I work across three things that fit together: social media, community, and the websites they point to. My mission is to make e-commerce businesses seen and help them sell more through a strong digital presence and a website that works.</p>
+      <p>On social media I plan and create content, then read the numbers to see what is working. As a community manager I care about getting people talking and giving them a reason to stay. As a frontend developer I build responsive websites with HTML, CSS, JavaScript and Tailwind CSS.</p>
+      <p>From scroll to sale.</p>
+      <a class="btn ghost" href="files/Ifeoluwa%20Adeyemo%20CV.docx" download="Ifeoluwa Adeyemo CV.docx">Download CV</a>
+    </div>
+    <div class="about-card rv">
+      <h3>What I’m looking for</h3>
+      <p>Remote frontend development roles, social media and community management roles, startup teams, and freelance projects.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Three areas I work in every day.</p>
+    <div class="skills">
+      <div class="skill-card rv"><svg class="ic"><use href="#i-social"/></svg><h3>Social media management</h3><ul><li>Social media strategy</li><li>Content creation</li><li>Content planning</li><li>Analytics and reporting</li><li>Brand visibility</li></ul></div>
+      <div class="skill-card rv"><svg class="ic"><use href="#i-community"/></svg><h3>Community management</h3><ul><li>Community engagement</li><li>Community growth</li><li>Member retention</li><li>Discussion planning</li><li>Community coordination</li></ul></div>
+      <div class="skill-card rv"><svg class="ic"><use href="#i-code"/></svg><h3>Frontend development</h3><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Tailwind CSS</li><li>Git and GitHub</li><li>Vite</li><li>Responsive web design</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="wrap">
+    <h2>How I can help</h2>
+    <p class="sub">Work I take on for businesses and teams.</p>
+    <div class="svc">
+      <div class="rv"><svg class="ic"><use href="#i-social"/></svg><h3>Social media management</h3><p>A strategy and steady content that make your business seen and send people to your website.</p></div>
+      <div class="rv"><svg class="ic"><use href="#i-community"/></svg><h3>Community management</h3><p>Building and looking after an online community where members take part and come back.</p></div>
+      <div class="rv"><svg class="ic"><use href="#i-code"/></svg><h3>Frontend web development</h3><p>Responsive, accessible websites built with HTML, CSS, JavaScript and Tailwind CSS.</p></div>
+      <div class="rv"><svg class="ic"><use href="#i-page"/></svg><h3>Landing page development</h3><p>Focused pages for a product, offer or campaign that make the next step obvious.</p></div>
+      <div class="rv"><svg class="ic"><use href="#i-design"/></svg><h3>Website design and development</h3><p>Complete websites, from layout to launch, that look like your brand and work on every screen.</p></div>
+      <div class="rv"><svg class="ic"><use href="#i-plan"/></svg><h3>Content strategy</h3><p>Audience-focused content plans that stop the scroll and support sales.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Let’s work together</h2>
+      <p class="sub">Tell me about your project, a role you are hiring for, or an idea you want to collaborate on. I read every message.</p>
+      <p class="links-line"><a href="https://github.com/clihm" target="_blank" rel="noopener">GitHub</a></p>
+      <!-- Add your other social links here, for example:
+      <p class="links-line"><a href="YOUR-LINKEDIN-URL" target="_blank" rel="noopener">LinkedIn</a></p> -->
+    </div>
+    <form id="contactForm" class="contact-form" action="https://formspree.io/f/mppajgqe" method="POST">
+      <input type="text" name="name" placeholder="Name" aria-label="Name" required>
+      <input type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+      <div class="select"><select name="topic" aria-label="What is this about?">
+        <option>A project</option><option>A job opportunity</option><option>A collaboration</option><option>Something else</option>
+      </select></div>
+      <textarea name="message" placeholder="Your message" aria-label="Your message" required></textarea>
+      <button class="btn" name="submit" type="submit">Send Message</button>
+    </form>
+  </div>
+  <div id="formResponse" class="response" aria-live="polite"></div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <p>© Ifeoluwa Adeyemo 2026</p>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/clihm" target="_blank" rel="noopener">GitHub</a></nav>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+<script src="js/form.js" defer></script>
+</body>
 </html>
