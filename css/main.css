@@ -167,3 +167,50 @@ h1 em{font-style:italic;color:var(--wine-text)}
 .footer{background:var(--grain-lt),var(--ink-dark);color:#D8CFC9;border-top:1px solid rgba(255,255,255,.08)}
 .footer a:hover{color:var(--mblue)}
 @media(prefers-color-scheme:dark){.nav-btn img{filter:invert(1)}}
+
+/* ===== No borders: separation comes from tone, shadow and spacing ===== */
+.btn,.f,.tag,.chip,.skill-card,.skill-card li,.svc>div,.about-card,.response,.footer{border:0}
+.header.stuck{box-shadow:0 12px 28px -24px rgba(23,21,24,.5)}
+.btn.ghost{background:color-mix(in srgb,var(--ac-text) 10%,transparent)}
+.btn.ghost:hover{background:var(--ac);color:#fff}
+.f{background:var(--bg2)}
+.f:hover{background:color-mix(in srgb,var(--wine-text) 10%,var(--bg2));color:var(--wine-text)}
+.f.on,.f.on:hover{background:var(--ac);color:#fff}
+.tag{background:rgba(255,255,255,.2)}
+.skill-card{background:var(--bg2);box-shadow:0 14px 28px -22px rgba(23,21,24,.28)}
+.skill-card:nth-child(2){background:linear-gradient(var(--wine-tint),var(--wine-tint)),var(--bg2)}
+.skill-card li{background:var(--bg)}
+.svc>div{box-shadow:0 14px 28px -22px rgba(23,21,24,.28)}
+.skill-card:hover,.svc>div:hover{box-shadow:0 22px 36px -22px rgba(23,21,24,.4);transform:translateY(-3px)}
+.about-card{padding:0}
+#contact .contact-form :is(input,select,textarea){border:0}
+#contact .contact-form :is(input,select,textarea):hover{background:rgba(255,255,255,.13)}
+#contact .contact-form :is(input,select,textarea):focus{box-shadow:0 0 0 3px rgba(145,175,203,.5)}
+
+/* ===== Typing name ===== */
+.logo{display:inline-grid;white-space:nowrap}
+.logo>*{grid-area:1/1}
+.logo .sizer{visibility:hidden}
+.type.on::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;background:currentColor;vertical-align:-.14em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* ===== Skills: one row per area ===== */
+.sk-list{display:grid;gap:18px}
+.sk{display:grid;grid-template-columns:minmax(200px,1fr) 2.2fr;gap:40px;padding:34px 38px;background:var(--bg2);border-radius:14px;box-shadow:0 14px 28px -24px rgba(23,21,24,.28)}
+.sk:nth-child(2){background:linear-gradient(var(--wine-tint),var(--wine-tint)),var(--bg2)}
+.sk h3{font:500 1.55rem/1.2 "Fraunces",Georgia,serif;letter-spacing:-.4px;color:var(--ink)}
+.sk:nth-child(2) h3{color:var(--wine-text)}
+.sk p{color:var(--mut);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips li{padding:6px 14px;background:var(--bg);border-radius:999px;font-size:14px;transition:background-color .25s}
+.chips li:hover{background:color-mix(in srgb,var(--ac-text) 14%,var(--bg))}
+.seen{margin-top:16px;font-size:14px}
+.seen a{color:var(--ac-text);text-decoration:underline;text-underline-offset:4px}
+.seen a:hover{color:var(--wine-text)}
+/* ===== Work cards: slow pan and zoom like a screen recording, with a progress line ===== */
+.card img{inset:auto;top:0;left:0;width:130%;height:130%;max-width:none;transform:translate(-11.5%,-11.5%);transition:none}
+.card:hover img{transform:translate(-11.5%,-11.5%) scale(1.05);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card.play img{animation:rec 16s ease-in-out infinite;will-change:transform}
+@keyframes rec{0%,100%{transform:translate(-11.5%,-11.5%) scale(1)}25%{transform:translate(-23%,-22%) scale(1.04)}50%{transform:translate(-2%,-3%) scale(1.02)}75%{transform:translate(-20%,-4%) scale(1.05)}}
+.cap::after{content:"";display:block;height:2px;margin-top:16px;border-radius:2px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)) 0 0/0 100% no-repeat,rgba(255,255,255,.22)}
+.card.play .cap::after{animation:scrub 16s linear infinite}
+@keyframes scrub{to{background-size:100% 100%}}

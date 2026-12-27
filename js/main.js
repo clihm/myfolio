@@ -5,6 +5,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  /* Name in the nav types out, holds, erases and repeats */
+  const typeEl = $(".type");
+  if (typeEl && !reduce) {
+    const full = typeEl.dataset.text;
+    let n = 0, dir = 1;
+    typeEl.textContent = "";
+    typeEl.classList.add("on");
+    const tick = () => {
+      n += dir;
+      typeEl.textContent = full.slice(0, n);
+      let wait = dir > 0 ? 95 : 45;
+      if (n === full.length) { dir = -1; wait = 2400; }
+      else if (n === 0) { dir = 1; wait = 600; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 400);
+  }
+
   /* Mobile menu */
   const nav = $("#nav"), btn = $("#nav-btn"), btnImg = $("#nav-btn-img");
   const setMenu = (open) => {
@@ -55,7 +73,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }));
 
+  /* Skills links can jump straight to a filtered view of the work */
+  $$("[data-filter]").forEach((a) => a.addEventListener("click", () => {
+    const b = $(`.f[data-k="${a.dataset.filter}"]`);
+    if (b) b.click();
+  }));
+
   if (reduce) return;
+
+  /* Work cards play like a short screen recording while they are in view */
+  const player = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("play", e.isIntersecting)), { threshold: 0.55 });
+  $$(".card").forEach((c) => player.observe(c));
 
   /* Card tilt (mouse only) */
   if (finePointer) {
